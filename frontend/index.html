@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="index.js" defer></script>
+  <title>Connexion — HospiGuide</title>
+</head>
+
+<body>
+  <main>
+    <div class="brand">Hospi<span>Guide</span></div>
+
+    <h1>Bon retour</h1>
+    <p class="introduction">Connectez-vous ici</p>
+
+    <form id="login-form">
+      <div class="label-row">
+        <label for="email">E-mail</label>
+      </div>
+      <div class="field">
+        <input id="email"name="email" type="email" autocomplete="username" placeholder="vous@exemple.com" required >
+      </div>
+
+      <div class="label-row">
+        <label for="password">Mot de passe</label>
+        <a class="forgot" href="#">Mot de passe oublié ?</a>
+      </div>
+      <div class="field">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="toggle"id="toggle-password" aria-label="Afficher le mot de passe" aria-pressed="false" >
+          <i class="fa-solid fa-eye" id="eye-icon"></i>
+        </button>
+      </div>
+
+      <button type="submit" class="submit">Se connecter</button>
+
+      <p id="message" role="status"></p>
+    </form>
+
+    <p class="signup"> <a href="#">Créer un compte</a> </p>
+    <p id="server-status" role="status">Vérification du serveur…</p>
+  </main>
+  <script src="./backend-check.js"></script>
+</body>
+</html>

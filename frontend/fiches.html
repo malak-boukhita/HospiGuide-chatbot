@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>HospiGuide - Gestion des informations</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1, h2 {
+      color: #1c3f87;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: #1c3f87;
+    }
+
+    button, .btn {
+      display: inline-block;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #1c3f87;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    button:hover, .btn:hover {
+      opacity: 0.85;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .success {
+      background: #15803d;
+    }
+
+    .warn {
+      background: #b45309;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .brouillon {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .publie {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .archive {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    #message-statut {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .contenu-fiche {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .source {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filters > * {
+      flex: 1 1 180px;
+    }
+
+    @media(max-width: 650px) {
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+    }
+
+  </style>
+
+  <script src="fiches.js" defer></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+
+      <h1>Gestion des informations</h1>
+
+      <a href="dashboard.html" class="btn secondary">
+        Retour au tableau de bord
+      </a>
+
+    </header>
+
+    <p id="message-statut" role="status">
+      Vérification de la session…
+    </p>
+
+    <main id="espace-fiches" hidden>
+
+      <section class="card">
+
+        <h2 id="form-titre">
+          Nouvelle fiche
+        </h2>
+
+        <form id="form-fiche">
+
+          <input type="hidden" id="fiche-id">
+
+          <div class="grid">
+
+            <div>
+
+              <label for="titre">
+                Titre
+              </label>
+
+              <input
+                id="titre"
+                minlength="2"
+                placeholder="Horaires du service de radiologie"
+                required>
+
+            </div>
+
+            <div>
+
+              <label for="categorie">
+                Catégorie
+              </label>
+
+              <select id="categorie" required>
+
+                <option value="horaires">
+                  Horaires
+                </option>
+
+                <option value="localisation">
+                  Localisation
+                </option>
+
+                <option value="demarche">
+                  Démarche administrative
+                </option>
+
+                <option value="service">
+                  Service
+                </option>
+
+              </select>
+
+            </div>
+
+            <div>
+
+              <label for="service_concerne">
+                Service concerné
+              </label>
+
+              <input
+                id="service_concerne"
+                minlength="2"
+                placeholder="Radiologie"
+                required>
+
+            </div>
+
+            <div>
+
+              <label for="service_source">
+                Service source
+              </label>
+
+              <input
+                id="service_source"
+                minlength="2"
+                placeholder="Secrétariat du service"
+                required>
+
+            </div>
+
+          </div>
+
+          <div style="margin-top:18px;">
+
+            <label for="contenu">
+              Contenu officiel
+            </label>
+
+            <textarea
+              id="contenu"
+              minlength="5"
+              placeholder="Saisissez les informations communiquées par l’hôpital."
+              required></textarea>
+
+          </div>
+
+          <div class="actions">
+
+            <button type="submit" id="btn-enregistrer">
+              Enregistrer le brouillon
+            </button>
+
+            <button
+              type="button"
+              class="secondary"
+              id="btn-annuler">
+
+              Annuler
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      <h2>Fiches enregistrées</h2>
+
+      <div class="filters">
+
+        <input
+          type="search"
+          id="recherche"
+          aria-label="Rechercher une fiche"
+          placeholder="Rechercher une fiche…">
+
+        <select id="filtre-statut" aria-label="Filtrer par statut">
+
+          <option value="">Tous les statuts</option>
+
+          <option value="brouillon">Brouillon</option>
+
+          <option value="publie">Publié</option>
+
+          <option value="archive">Archivé</option>
+
+        </select>
+
+      </div>
+
+      <div id="liste-fiches"></div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

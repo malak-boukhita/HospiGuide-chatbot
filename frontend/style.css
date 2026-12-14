@@ -1,12 +1,10 @@
 * { box-sizing: border-box; }
 
 :root {
-
   --navy: #1c3f87;
   --navy-dark: #132c61;
   --red: #d9232e;
   --green: #147a4c;
-  
   --text: #1b2838;
   --muted: #64748b;
   --border: #dce3ec;
@@ -51,61 +49,20 @@ main::before {
   background: linear-gradient(90deg, var(--navy) 0%, var(--red) 50%, var(--green) 100%);
 }
 
-.brand {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  margin-bottom: 22px;
-  color: var(--navy);
-}
-.brand span {
-  color: var(--red);
-}
+.brand { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; margin-bottom: 22px; color: var(--navy); }
+.brand span { color: var(--red); }
 
-h1 {
-  margin: 0 0 6px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.introduction {
-  margin: 0 0 26px;
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-}
+h1 { margin: 0 0 6px; font-size: 20px; font-weight: 700; color: var(--navy); }
+.introduction { margin: 0 0 26px; font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 form { text-align: left; }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+label { font-size: 12px; font-weight: 600; color: var(--text); }
 
-.label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
+.forgot { font-size: 12px; color: var(--navy); text-decoration: none; transition: color 0.15s; }
+.forgot:hover { color: var(--red); text-decoration: underline; }
 
-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.forgot {
-  font-size: 12px;
-  color: var(--navy);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.forgot:hover {
-  color: var(--red);
-  text-decoration: underline;
-}
-
-.field {
-  position: relative;
-  margin-bottom: 18px;
-}
+.field { position: relative; margin-bottom: 18px; }
 
 input[type="email"],
 input[type="password"],
@@ -122,13 +79,8 @@ input[type="text"] {
 }
 
 input::placeholder { color: #9aa7b8; }
-
 .field input#password { padding-right: 44px; }
-
-input:focus {
-  border-color: var(--navy);
-  outline: none;
-}
+input:focus { border-color: var(--navy); outline: none; }
 
 input:focus-visible,
 button:focus-visible,
@@ -154,10 +106,7 @@ a:focus-visible {
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
 }
-.toggle:hover {
-  color: var(--green);
-  background: rgba(20, 122, 76, 0.08);
-}
+.toggle:hover { color: var(--green); background: rgba(20, 122, 76, 0.08); }
 .toggle i { font-size: 15px; }
 
 .submit {
@@ -178,29 +127,8 @@ a:focus-visible {
 .submit:hover { filter: brightness(1.08); }
 .submit:active { transform: translateY(1px); }
 
-#message {
-  min-height: 20px;
-  margin: 14px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--green);
-  font-weight: 500;
-  text-align: center;
-}
+#message { min-height: 20px; margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--green); font-weight: 500; text-align: center; }
 
-.signup {
-  margin: 22px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-  text-align: center;
-}
-.signup a {
-  color: var(--navy);
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.signup a:hover {
-  color: var(--red);
-  text-decoration: underline;
-}
+.signup { margin: 22px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+.signup a { color: var(--navy); font-weight: 600; text-decoration: none; transition: color 0.15s; }
+.signup a:hover { color: var(--red); text-decoration: underline; }

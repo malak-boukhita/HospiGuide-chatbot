@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>HospiGuide - Tableau de bord</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1c3f87;
+      margin-bottom: 25px;
+    }
+
+    .brand span {
+      color: #d9232e;
+    }
+
+    h1, h2 {
+      color: #1c3f87;
+      margin-top: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: #1c3f87;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #dbeafe;
+      color: #1c3f87;
+    }
+
+    .btn-logout {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .statistics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat {
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: #1c3f87;
+      margin-bottom: 8px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #1c3f87;
+    }
+
+    #status {
+      text-align: center;
+      font-size: 15px;
+    }
+
+    #user-role {
+      color: #147a4c;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+    }
+
+  </style>
+
+  <script src="dashboard.js" defer></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="brand">
+      Hospi<span>Guide</span>
+    </div>
+
+    <p id="status" role="status">
+      Vérification de la session…
+    </p>
+
+    <section id="dashboard" class="card" hidden>
+
+      <h1>
+        Bienvenue, <span id="user-name"></span>
+      </h1>
+
+      <p id="user-email"></p>
+
+      <p id="user-role"></p>
+
+      <div class="actions">
+
+        <a href="fiches.html" class="btn btn-primary">
+          Gérer les informations
+        </a>
+
+        <a href="chat.html" class="btn btn-secondary">
+          Ouvrir le chatbot
+        </a>
+
+        <button
+          id="btn-logout"
+          type="button"
+          class="btn btn-logout">
+
+          Se déconnecter
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <section id="stats-card" class="card" hidden>
+
+      <h2>Statistiques d'utilisation</h2>
+
+      <div class="statistics">
+
+        <div class="stat">
+
+          <strong id="total-questions">0</strong>
+
+          Questions reçues
+
+        </div>
+
+        <div class="stat">
+
+          <strong id="total-reponses">0</strong>
+
+          Questions répondues
+
+        </div>
+
+        <div class="stat">
+
+          <strong id="total-absentes">0</strong>
+
+          Informations absentes
+
+        </div>
+
+        <div class="stat">
+
+          <strong id="total-precisions">0</strong>
+
+          Demandes de précision
+
+        </div>
+
+        <div class="stat">
+
+          <strong id="total-medical">0</strong>
+
+          Hors périmètre
+
+        </div>
+
+      </div>
+
+      <h2>Détail des questions</h2>
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Thème</th>
+              <th>Résultat</th>
+              <th>Nombre</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="stats-body"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</body>
+
+</html>

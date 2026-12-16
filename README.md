@@ -48,6 +48,23 @@ Le chatbot doit respecter les règles suivantes :
 - [Auteur](#auteur)
 
 ---
+## Aperçu
+
+<p align="center">
+  <img src="assets/img1.png" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/img2.png" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/img3.png" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/img4.png" width="1000">
+</p>
 
 ## Objectifs du projet
 

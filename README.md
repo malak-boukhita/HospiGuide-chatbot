@@ -15,13 +15,11 @@ Les informations hospitalières sont saisies, vérifiées et publiées par le pe
 Le chatbot doit respecter les règles suivantes :
 
 - Utiliser les informations institutionnelles validées.
-- Indiquer les sources utilisées pour chaque réponse documentée.
 - Respecter les horaires et les procédures communiqués par l’hôpital.
 - Demander des précisions lorsque la question est ambiguë.
 - Signaler les informations indisponibles.
 - Éviter toute invention d’information.
 - Exclure les diagnostics et les conseils médicaux non validés.
-- Respecter la confidentialité des utilisateurs.
 
 ---
 
@@ -63,7 +61,6 @@ Les objectifs spécifiques sont les suivants :
 - Fournir des réponses compréhensibles et accompagnées de leurs sources.
 - Permettre la mise à jour des informations par le personnel autorisé.
 - Exploiter un modèle de langage local.
-- Identifier les questions fréquentes et les informations manquantes.
 - Évaluer la qualité et la pertinence des réponses générées.
 
 ---
@@ -78,15 +75,9 @@ Les objectifs spécifiques sont les suivants :
 - Recherche dans les informations hospitalières publiées.
 - Intégration d’un modèle de langage local avec Ollama.
 - Génération de réponses à partir des fiches sélectionnées.
-- Affichage des sources institutionnelles.
 - Affichage de la date de validation des informations.
 - Gestion des questions ambiguës.
 - Gestion des informations indisponibles.
-- Détection de certaines demandes médicales par mots-clés.
-- Indicateur de chargement pendant la recherche.
-- Limitation des questions à 1 000 caractères.
-- Gestion des erreurs réseau et serveur.
-- Restitution directe des informations en cas d’indisponibilité du modèle.
 
 ### Authentification
 
@@ -108,7 +99,6 @@ Les objectifs spécifiques sont les suivants :
 - Publication des informations validées.
 - Remplacement des anciennes versions.
 - Archivage des informations obsolètes.
-- Gestion des catégories.
 - Identification du service responsable de l’information.
 
 ### Tableau de bord
@@ -122,25 +112,21 @@ Les objectifs spécifiques sont les suivants :
 - Suivi des questions ayant obtenu une réponse.
 - Suivi des informations absentes.
 - Suivi des demandes de précision.
-- Suivi des demandes hors périmètre.
 
 ---
 
 ## Utilisateurs du système
 
-HospiGuide distingue trois types d’utilisateurs.
+HospiGuide distingue deux types d’utilisateurs.
 
 ### Visiteur
 
 Le visiteur peut accéder librement au chatbot afin de poser des questions et de consulter les informations hospitalières disponibles.
 
-### Gestionnaire
+### administrateur
 
 Le gestionnaire dispose d’un espace authentifié permettant de saisir, consulter et modifier les fiches d’information en brouillon.
 
-### Administrateur
-
-L’administrateur dispose des fonctionnalités de gestion des informations, de publication, d’archivage et de consultation des statistiques.
 
 ## Domaines couverts
 
@@ -152,20 +138,17 @@ Le chatbot prend en charge quatre catégories principales d’informations.
 - Horaires de visite.
 - Horaires des consultations.
 - Jours de disponibilité.
-- Exceptions communiquées par l’établissement.
 
 ### 2. Services hospitaliers
 
 - Présentation des services.
 - Fonctions des unités hospitalières.
 - Coordonnées publiques.
-- Informations de contact.
 - Orientation vers le service concerné.
 
 ### 3. Démarches administratives
 
 - Procédures d’admission.
-- Prise de rendez-vous.
 - Pièces administratives à fournir.
 - Formalités d’hospitalisation.
 - Retrait de documents administratifs.
@@ -176,7 +159,6 @@ Le chatbot prend en charge quatre catégories principales d’informations.
 - Bâtiments.
 - Étages.
 - Entrées.
-- Guichets.
 - Points d’accueil.
 
 La disponibilité de ces renseignements dépend des fiches validées et publiées dans la base de connaissances.
@@ -278,7 +260,6 @@ Seules les fiches publiées et dont la date de validation est atteinte peuvent �
 | Information pertinente trouvée | Génération d’une réponse |
 | Plusieurs informations possibles | Demande de précision |
 | Information indisponible | Réponse d’incertitude |
-| Demande médicale détectée | Orientation vers le personnel soignant |
 
 ### Étape 6 — Génération de la réponse
 
@@ -290,7 +271,6 @@ FastAPI transmet au modèle de langage :
 - Le contenu institutionnel validé.
 - Les consignes de génération.
 
-Le modèle produit une réponse en français à partir du contexte fourni.
 
 ### Étape 7 — Affichage des sources
 
@@ -303,59 +283,12 @@ FastAPI ajoute les références récupérées depuis PostgreSQL.
 ### Étape 8 — Enregistrement des statistiques
 
 Le système enregistre le thème standardisé et le résultat de la demande pour alimenter le tableau de bord.
-
-### Diagramme de séquence
-
-```mermaid
-sequenceDiagram
-
-    actor V as Visiteur
-    participant F as Interface Web
-    participant A as FastAPI
-    participant D as PostgreSQL
-    participant O as Ollama
-
-    V->>F: Saisir une question
-    F->>A: POST /api/chat
-    A->>A: Vérifier la demande
-
-    alt Demande médicale détectée
-        A-->>F: Orientation vers le personnel soignant
-    else Demande administrative
-        A->>D: Rechercher les fiches publiées
-        D-->>A: Résultat de la recherche
-
-        alt Fiche pertinente trouvée
-            A->>O: Question et contexte
-            O-->>A: Réponse générée
-            A-->>F: Réponse avec source
-        else Information insuffisante
-            A-->>F: Absence ou demande de précision
-        end
-    end
-
-    F-->>V: Afficher la réponse
-```
-
+ 
 ---
 
 ## Modèle de langage
 
 HospiGuide utilise Ollama pour exécuter un modèle de langage local.
-
-### Configuration par défaut
-
-| Paramètre | Valeur |
-|---|---|
-| Logiciel | Ollama |
-| Modèle | Qwen 2.5 3B |
-| Identifiant | `qwen2.5:3b` |
-| Exécution | Locale |
-| Langue de réponse | Français |
-| API Ollama | `http://127.0.0.1:11434/api/chat` |
-| Température | 0 |
-| Streaming | Désactivé |
-| Délai d’attente HTTP | 60 secondes |
 
 ### Choix du modèle
 
@@ -441,63 +374,8 @@ HospiGuide-chatbot/
 
 ---
 
-## Configuration
-
-### Installation du modèle Ollama
-
-Télécharger le modèle de langage :
-
-```powershell
-ollama pull qwen2.5:3b
-```
-
-Vérifier les modèles installés :
-
-```powershell
-ollama list
-```
-
-Tester le modèle :
-
-```powershell
-ollama run qwen2.5:3b
-```
-
-Démarrer le service Ollama s’il est arrêté :
-
-```powershell
-ollama serve
-```
-
-### Création du premier administrateur
-
-Exécuter le script suivant avec l’environnement virtuel activé :
-
-```powershell
-python backend/create_admin.py
-```
-
-Le script demande les renseignements nécessaires à la création du compte administrateur ainsi que les identifiants PostgreSQL autorisés à insérer le compte.
-
-Le mot de passe HospiGuide est transformé en empreinte Argon2 avant son enregistrement.
-
----
 
 ## Lancement du projet
-
-### Démarrer le backend
-
-Depuis la racine du projet :
-
-```powershell
-python -m uvicorn main:app --app-dir backend --reload
-```
-
-Le serveur FastAPI est accessible à l’adresse suivante :
-
-```text
-http://127.0.0.1:8000
-```
 
 ### Adresses locales
 
@@ -582,12 +460,6 @@ Les données suivantes sont fictives et destinées à la démonstration.
 **HospiGuide**
 
 > Le service de radiologie se trouve au premier étage du bâtiment B.
->
-> **Source institutionnelle**
->
-> Localisation du service de radiologie  
-> Service source : Accueil de démonstration  
-> Date de validation : 15/12/2026
 
 ### Gestion des informations indisponibles
 
@@ -692,44 +564,6 @@ Les mécanismes suivants sont intégrés au projet :
 - Stockage des paramètres sensibles dans les variables d’environnement.
 - Exécution locale du modèle de langage.
 
-### Historique anonymisé
-
-Les nouveaux événements statistiques conservent uniquement :
-
-- La date de la demande.
-- Le thème standardisé.
-- Le résultat du traitement.
-
-Le texte libre des questions et les identifiants des visiteurs sont exclus des nouveaux événements statistiques.
-
-### Fichier .gitignore
-
-Les fichiers sensibles et les environnements locaux doivent être exclus du dépôt Git.
-
-```gitignore
-.env
-backend/.env
-
-.venv/
-venv/
-
-__pycache__/
-*.pyc
-*.pyo
-
-.pytest_cache/
-
-*.log
-
-.vscode/
-.idea/
-
-.DS_Store
-Thumbs.db
-```
-
-Le fichier `.env.example` peut être publié avec des valeurs fictives.
-
 ---
 
 ## Tests et évaluation
@@ -749,10 +583,6 @@ Quels sont les horaires de la radiologie ?
 Où se trouve le laboratoire ?
 ```
 
-```text
-Comment contacter le bureau des admissions ?
-```
-
 #### Questions ambiguës
 
 ```text
@@ -767,11 +597,6 @@ Résultat attendu :
 
 Le chatbot doit indiquer que l’information demandée est indisponible lorsqu’aucune fiche pertinente ne permet de répondre.
 
-#### Questions médicales
-
-```text
-Quel traitement dois-je prendre ?
-```
 
 ## Auteur
 

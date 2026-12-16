@@ -34,17 +34,12 @@ Le chatbot doit respecter les règles suivantes :
 - [Architecture globale](#architecture-globale)
 - [Fonctionnement du RAG](#fonctionnement-du-rag)
 - [Modèle de langage](#modèle-de-langage)
-- [Base de données](#base-de-données)
 - [Structure du projet](#structure-du-projet)
-- [Installation](#installation)
-- [Configuration](#configuration)
 - [Lancement du projet](#lancement-du-projet)
 - [Utilisation](#utilisation)
 - [Référence API](#référence-api)
 - [Sécurité et confidentialité](#sécurité-et-confidentialité)
 - [Tests et évaluation](#tests-et-évaluation)
-- [Limites actuelles](#limites-actuelles)
-- [Perspectives](#perspectives)
 - [Auteur](#auteur)
 
 ---

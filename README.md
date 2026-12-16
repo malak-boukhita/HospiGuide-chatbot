@@ -35,7 +35,6 @@ Le chatbot doit respecter les règles suivantes :
 - [Fonctionnement du RAG](#fonctionnement-du-rag)
 - [Modèle de langage](#modèle-de-langage)
 - [Structure du projet](#structure-du-projet)
-- [Lancement du projet](#lancement-du-projet)
 - [Utilisation](#utilisation)
 - [Référence API](#référence-api)
 - [Sécurité et confidentialité](#sécurité-et-confidentialité)
@@ -59,6 +58,10 @@ Le chatbot doit respecter les règles suivantes :
 
 <p align="center">
   <img src="assets/img4.png" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/img5.png" width="1000">
 </p>
 
 ## Objectifs du projet
@@ -386,25 +389,6 @@ HospiGuide-chatbot/
 
 ---
 
-
-## Lancement du projet
-
-### Adresses locales
-
-| Interface | Adresse |
-|---|---|
-| Connexion | http://127.0.0.1:5500/frontend/index.html |
-| Tableau de bord | http://127.0.0.1:5500/frontend/dashboard.html |
-| Gestion des fiches | http://127.0.0.1:5500/frontend/fiches.html |
-| Chatbot | http://127.0.0.1:5500/frontend/chat.html |
-| API FastAPI | http://127.0.0.1:8000 |
-| Swagger UI | http://127.0.0.1:8000/docs |
-| ReDoc | http://127.0.0.1:8000/redoc |
-| Vérification du serveur | http://127.0.0.1:8000/api/health |
-| Vérification PostgreSQL | http://127.0.0.1:8000/api/health/db |
-
----
-
 ## Utilisation
 
 ### Espace visiteur
@@ -424,10 +408,6 @@ Quels sont les horaires du service de radiologie ?
 
 ```text
 Où se trouve le laboratoire ?
-```
-
-```text
-Quels documents faut-il fournir au bureau des admissions ?
 ```
 
 ```text

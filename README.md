@@ -74,8 +74,7 @@ Les objectifs spécifiques sont les suivants :
 - Centraliser les informations hospitalières dans une base de connaissances.
 - Fournir des réponses compréhensibles et accompagnées de leurs sources.
 - Permettre la mise à jour des informations par le personnel autorisé.
-- Exploiter un modèle de langage local.
-- Évaluer la qualité et la pertinence des réponses générées.
+- Exploiter un modèle de langage local
 
 ---
 
@@ -85,12 +84,9 @@ Les objectifs spécifiques sont les suivants :
 
 - Interface conversationnelle accessible aux visiteurs.
 - Saisie des questions en langage naturel.
-- Réponses générées en français.
 - Recherche dans les informations hospitalières publiées.
 - Intégration d’un modèle de langage local avec Ollama.
 - Génération de réponses à partir des fiches sélectionnées.
-- Affichage de la date de validation des informations.
-- Gestion des questions ambiguës.
 - Gestion des informations indisponibles.
 
 ### Authentification
@@ -99,7 +95,6 @@ Les objectifs spécifiques sont les suivants :
 - Vérification des identifiants.
 - Hachage des mots de passe avec Argon2.
 - Gestion des sessions utilisateur.
-- Utilisation de cookies HTTP-only.
 - Vérification des rôles et des permissions.
 - Protection des fonctionnalités administratives.
 - Déconnexion du personnel.
@@ -112,13 +107,11 @@ Les objectifs spécifiques sont les suivants :
 - Recherche et filtrage des fiches.
 - Publication des informations validées.
 - Remplacement des anciennes versions.
-- Archivage des informations obsolètes.
 - Identification du service responsable de l’information.
 
 ### Tableau de bord
 
 - Affichage du profil de l’utilisateur connecté.
-- Affichage du rôle.
 - Accès à la gestion des informations.
 - Accès au chatbot.
 - Consultation des statistiques par l’administrateur.

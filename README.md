@@ -37,7 +37,6 @@ Le chatbot doit respecter les règles suivantes :
 - [Structure du projet](#structure-du-projet)
 - [Utilisation](#utilisation)
 - [Référence API](#référence-api)
-- [Sécurité et confidentialité](#sécurité-et-confidentialité)
 - [Tests et évaluation](#tests-et-évaluation)
 - [Auteur](#auteur)
 
@@ -540,23 +539,6 @@ Exemple de requête :
   "service_source": "Accueil de démonstration"
 }
 ```
-
-## Sécurité et confidentialité
-
-Les mécanismes suivants sont intégrés au projet :
-
-- Hachage des mots de passe avec Argon2.
-- Gestion des sessions avec expiration automatique.
-- Empreinte SHA-256 des jetons de session.
-- Utilisation de cookies HTTP-only.
-- Contrôle des permissions selon les rôles.
-- Validation des données avec Pydantic.
-- Utilisation de requêtes SQL paramétrées.
-- Configuration des origines autorisées avec CORS.
-- Stockage des paramètres sensibles dans les variables d’environnement.
-- Exécution locale du modèle de langage.
-
----
 
 ## Tests et évaluation
 
